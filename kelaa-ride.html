@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#0A0A0A">
+<title>Kelaa Ride — قلعة السراغنة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--gold:#D4A017;--gold2:#F5C842;--dark:#0A0A0A;--dark2:#111;--dark3:#1A1A1A;--white:#FAFAFA;--muted:#888;--green:#25D366;--border:rgba(212,160,23,0.18);--font-ar:'Cairo',sans-serif;--font-en:'Outfit',sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--dark);color:var(--white);font-family:var(--font-ar);overflow-x:hidden;margin:0;-webkit-font-smoothing:antialiased}
+body.ltr{direction:ltr;font-family:var(--font-en)}
+body.rtl{direction:rtl;font-family:var(--font-ar)}
+[data-lang]{display:none}
+[data-lang="ary"]{display:inline}
+p[data-lang]{display:none}
+p[data-lang="ary"]{display:block}
+.hero-sub[data-lang]{display:none}
+.hero-sub[data-lang="ary"]{display:block}
+.section-desc[data-lang]{display:none}
+.section-desc[data-lang="ary"]{display:block}
+.section-tag[data-lang]{display:none}
+.section-tag[data-lang="ary"]{display:block}
+.stat-lbl[data-lang]{display:none}
+.stat-lbl[data-lang="ary"]{display:block}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;background:rgba(10,10,10,0.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border);gap:10px}
+.nav-logo{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.nav-logo .moto{font-size:22px}
+.nav-logo .brand{font-size:17px;font-weight:900;color:var(--gold);line-height:1.1}
+.nav-logo .city{font-size:10px;color:var(--muted);display:block}
+.lang-bar{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;flex:1;padding:0 8px}
+.lang-btn{background:transparent;border:1px solid var(--border);color:var(--muted);padding:4px 8px;border-radius:16px;cursor:pointer;font-size:10px;font-family:var(--font-en);transition:all .2s;white-space:nowrap}
+.lang-btn.active,.lang-btn:hover{background:var(--gold);color:#000;border-color:var(--gold);font-weight:700}
+.book-nav-btn{background:var(--gold);color:#000;border:none;padding:8px 14px;border-radius:20px;font-weight:700;cursor:pointer;font-size:12px;font-family:inherit;transition:all .2s;flex-shrink:0;white-space:nowrap}
+.book-nav-btn:hover,.book-nav-btn:active{background:var(--gold2)}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 20px 60px;position:relative;overflow:hidden}
+.parallax-bg{position:absolute;inset:-80px;background:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80') center/cover no-repeat;will-change:transform;filter:brightness(0.16) saturate(0.5)}
+.hero-overlay{position:absolute;inset:0;background:radial-gradient(ellipse 90% 70% at 50% 40%,rgba(212,160,23,0.09) 0%,transparent 70%)}
+.hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(212,160,23,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(212,160,23,0.03) 1px,transparent 1px);background-size:48px 48px}
+.hero-content{position:relative;z-index:2;width:100%;max-width:640px}
+.badge{display:inline-flex;align-items:center;gap:7px;background:rgba(212,160,23,0.1);border:1px solid rgba(212,160,23,0.28);border-radius:20px;padding:6px 14px;font-size:12px;color:var(--gold);margin-bottom:22px;font-weight:600}
+.dot{width:7px;height:7px;background:var(--gold);border-radius:50%;animation:pulse 1.5s infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+.hero h1{font-size:clamp(40px,12vw,88px);font-weight:900;line-height:0.95;color:var(--white);margin-bottom:10px;letter-spacing:-2px}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero-sub{font-size:clamp(14px,3.5vw,18px);color:var(--muted);max-width:480px;line-height:1.75;margin:0 auto 28px}
+.hero-price{display:inline-flex;align-items:baseline;gap:10px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:14px;padding:11px 24px;margin-bottom:32px}
+.hero-price .amount{font-size:36px;font-weight:900;color:var(--gold)}
+.hero-price .unit{font-size:14px;color:var(--muted)}
+.hero-price .tagline{font-size:12px;color:var(--muted)}
+.cta-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--gold);color:#000;border:none;padding:13px 28px;border-radius:28px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .25s;display:flex;align-items:center;gap:8px}
+.btn-primary:hover,.btn-primary:active{background:var(--gold2);transform:translateY(-2px)}
+.btn-secondary{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,0.18);padding:13px 24px;border-radius:28px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s}
+.btn-secondary:hover,.btn-secondary:active{border-color:var(--gold);color:var(--gold)}
+.scroll-hint{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:#444;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px;z-index:2}
+.arr{width:16px;height:16px;border-right:1.5px solid #555;border-bottom:1.5px solid #555;transform:rotate(45deg);animation:bn 1.4s infinite}
+@keyframes bn{0%,100%{transform:rotate(45deg) translate(0,0)}50%{transform:rotate(45deg) translate(3px,3px)}}
+.stats{display:flex;flex-wrap:wrap;justify-content:center;background:var(--dark2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.stat-item{flex:1;min-width:100px;text-align:center;padding:24px 12px;border-right:1px solid var(--border)}
+.stat-item:last-child{border-right:none}
+.stat-num{font-size:28px;font-weight:900;color:var(--gold)}
+.stat-lbl{font-size:11px;color:var(--muted);margin-top:3px}
+.section{padding:64px 20px;max-width:1060px;margin:0 auto}
+.section-tag{font-size:10px;color:var(--gold);font-weight:600;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:10px;display:block;font-family:var(--font-en)}
+.section-title{font-size:clamp(24px,5vw,38px);font-weight:900;margin-bottom:12px;color:var(--white)}
+.section-desc{color:var(--muted);font-size:14px;line-height:1.8;max-width:460px;margin-bottom:40px}
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.step-card{background:var(--dark3);border:1px solid var(--border);border-radius:16px;padding:22px 20px;transition:border-color .2s,transform .25s}
+.step-card:hover{border-color:rgba(212,160,23,0.5);transform:translateY(-4px)}
+.step-num{width:36px;height:36px;border-radius:50%;background:rgba(212,160,23,0.08);border:1.5px solid rgba(212,160,23,0.35);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:var(--gold);margin-bottom:12px;font-family:var(--font-en)}
+.step-icon{font-size:24px;margin-bottom:8px}
+.step-card h3{font-size:14px;font-weight:700;margin-bottom:6px;color:var(--white)}
+.step-card p{font-size:12px;color:var(--muted);line-height:1.65}
+.booking-section{padding:64px 20px;background:var(--dark2);border-top:1px solid var(--border)}
+.booking-inner{max-width:640px;margin:0 auto}
+.form-card{background:var(--dark3);border:1px solid var(--border);border-radius:20px;padding:28px 24px}
+.form-row{margin-bottom:18px}
+.form-label{font-size:12px;color:var(--muted);margin-bottom:6px;display:block;font-weight:600}
+.form-input{width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);border-radius:10px;padding:12px 14px;color:var(--white);font-family:inherit;font-size:14px;transition:border-color .2s;outline:none;-webkit-appearance:none;appearance:none}
+.form-input:focus{border-color:var(--gold)}
+.form-input::placeholder{color:#383838}
+.location-tabs{display:flex;gap:8px;margin-bottom:12px}
+.loc-tab{flex:1;padding:9px 6px;border:1px solid var(--border);border-radius:8px;background:transparent;color:var(--muted);cursor:pointer;font-family:inherit;font-size:12px;font-weight:600;transition:all .2s;text-align:center}
+.loc-tab.active{background:rgba(212,160,23,0.1);border-color:var(--gold);color:var(--gold)}
+.gps-panel,.address-panel{display:none}
+.gps-panel.show,.address-panel.show{display:block}
+.gps-btn{width:100%;padding:12px;background:rgba(37,211,102,0.07);border:1px solid rgba(37,211,102,0.25);border-radius:10px;color:#25D366;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:9px}
+.gps-btn:hover,.gps-btn:active{background:rgba(37,211,102,0.14)}
+.gps-result{background:rgba(37,211,102,0.06);border:1px solid rgba(37,211,102,0.18);border-radius:8px;padding:9px 12px;font-size:11px;color:#aaa;margin-top:9px;display:none;word-break:break-all;line-height:1.5}
+.submit-btn{width:100%;background:var(--gold);color:#000;border:none;padding:15px;border-radius:12px;font-size:15px;font-weight:900;cursor:pointer;font-family:inherit;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:9px;margin-top:6px}
+.submit-btn:hover,.submit-btn:active{background:var(--gold2)}
+.wa-note{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;font-size:11.5px;color:#25D366;background:rgba(37,211,102,0.05);border:1px solid rgba(37,211,102,0.13);border-radius:8px;padding:10px;text-align:center;line-height:1.5}
+.contact-section{padding:64px 20px;background:var(--dark);border-top:1px solid var(--border)}
+.contact-inner{max-width:520px;margin:0 auto;text-align:center}
+.driver-avatar{width:76px;height:76px;border-radius:50%;background:rgba(212,160,23,0.12);border:2px solid rgba(212,160,23,0.38);display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 18px}
+.contact-card{background:var(--dark3);border:1px solid var(--border);border-radius:20px;padding:28px 24px;margin-top:24px}
+.contact-card h3{font-size:19px;font-weight:900;color:var(--white);margin-bottom:5px}
+.contact-card .role{font-size:12.5px;color:var(--muted);margin-bottom:20px}
+.phone-display{font-size:clamp(18px,5vw,24px);font-weight:900;color:var(--gold);margin-bottom:18px;font-family:var(--font-en);letter-spacing:1px}
+.contact-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.wa-btn{display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#fff;border:none;padding:12px 26px;border-radius:24px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s;text-decoration:none}
+.wa-btn:hover,.wa-btn:active{background:#1ebe5a}
+.call-btn{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--white);border:1px solid rgba(255,255,255,0.18);padding:12px 26px;border-radius:24px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s;text-decoration:none}
+.call-btn:hover,.call-btn:active{border-color:var(--gold);color:var(--gold)}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.why-card{background:var(--dark3);border:1px solid var(--border);border-radius:14px;padding:20px;display:flex;gap:14px;align-items:flex-start;transition:border-color .2s}
+.why-card:hover{border-color:rgba(212,160,23,0.35)}
+.why-icon{font-size:24px;flex-shrink:0}
+.why-card h4{font-size:13.5px;font-weight:700;margin-bottom:5px;color:var(--white)}
+.why-card p{font-size:12px;color:var(--muted);line-height:1.6}
+footer{padding:32px 20px;text-align:center;border-top:1px solid var(--border);background:var(--dark2)}
+.footer-logo{font-size:20px;font-weight:900;color:var(--gold);margin-bottom:6px}
+footer p{font-size:12px;color:var(--muted)}
+.modal-backdrop{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.86);align-items:center;justify-content:center;padding:20px}
+.modal-backdrop.show{display:flex}
+.success-card{background:var(--dark3);border:1px solid rgba(37,211,102,0.28);border-radius:22px;padding:36px 28px;max-width:440px;width:100%;text-align:center}
+.success-card h2{font-size:22px;font-weight:900;margin:14px 0 9px;color:var(--white)}
+.success-card p{color:var(--muted);font-size:13px;line-height:1.7;margin-bottom:20px}
+.wa-open-btn{display:inline-flex;align-items:center;gap:9px;background:var(--green);color:#fff;border:none;padding:13px 28px;border-radius:26px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;text-decoration:none;transition:all .2s}
+.wa-open-btn:hover{opacity:.9}
+.close-success{background:transparent;border:none;color:var(--muted);margin-top:12px;cursor:pointer;font-size:12.5px;font-family:inherit;display:block;width:100%;padding:8px}
+.toast-wrap{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:300;pointer-events:none;width:90%;max-width:300px}
+.toast{background:var(--dark3);border:1px solid var(--border);border-radius:10px;padding:11px 16px;font-size:12px;color:var(--white);opacity:0;transition:opacity .3s;text-align:center}
+.toast.show{opacity:1}
+.toast.ok{border-color:rgba(37,211,102,0.4);color:#25D366}
+.toast.err{border-color:rgba(255,80,80,0.35);color:#ff6060}
+@media(max-width:600px){
+  nav{padding:10px 14px;gap:6px}
+  .nav-logo .brand{font-size:15px}
+  .lang-bar{gap:3px}
+  .lang-btn{padding:3px 6px;font-size:9px}
+  .book-nav-btn{padding:7px 11px;font-size:11px}
+  .hero{padding:90px 16px 50px}
+  .hero h1{letter-spacing:-1px}
+  .hero-price{padding:10px 18px}
+  .hero-price .amount{font-size:30px}
+  .cta-row{flex-direction:column;align-items:center}
+  .btn-primary,.btn-secondary{width:100%;justify-content:center}
+  .stats{gap:0}
+  .stat-item{padding:18px 8px;min-width:80px}
+  .stat-num{font-size:22px}
+  .section{padding:52px 16px}
+  .form-card{padding:22px 18px}
+  .steps-grid{grid-template-columns:1fr}
+  .why-grid{grid-template-columns:1fr}
+  .contact-btns{flex-direction:column;align-items:center}
+  .wa-btn,.call-btn{width:100%;justify-content:center}
+  .booking-section,.contact-section{padding:52px 16px}
+}
+@media(max-width:380px){.lang-bar{display:none}}
+</style>
+</head>
+<body class="rtl" id="mainBody">
+
+<nav>
+  <div class="nav-logo">
+    <span class="moto">🏍️</span>
+    <div>
+      <span class="brand">Kelaa Ride</span>
+      <small class="city" data-lang="ary">قلعة السراغنة</small>
+      <small class="city" data-lang="ar">قلعة السراغنة</small>
+      <small class="city" data-lang="fr">El Kelaa des Sraghna</small>
+      <small class="city" data-lang="en">El Kelaa des Sraghna</small>
+      <small class="city" data-lang="es">El Kelaa des Sraghna</small>
+      <small class="city" data-lang="it">El Kelaa des Sraghna</small>
+    </div>
+  </div>
+  <div class="lang-bar">
+    <button class="lang-btn active" onclick="setLang('ary')">دارجة</button>
+    <button class="lang-btn" onclick="setLang('ar')">عربية</button>
+    <button class="lang-btn" onclick="setLang('fr')">FR</button>
+    <button class="lang-btn" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('es')">ES</button>
+    <button class="lang-btn" onclick="setLang('it')">IT</button>
+  </div>
+  <button class="book-nav-btn" onclick="goTo('booking')">
+    <span data-lang="ary">حجز دابا</span><span data-lang="ar">احجز الآن</span><span data-lang="fr">Réserver</span><span data-lang="en">Book Now</span><span data-lang="es">Reservar</span><span data-lang="it">Prenota</span>
+  </button>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="parallax-bg" id="parallaxBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-grid-bg"></div>
+  <div class="hero-content">
+    <div class="badge">
+      <span class="dot"></span>
+      <span data-lang="ary">متاح ف قلعة السراغنة</span>
+      <span data-lang="ar">متاح في قلعة السراغنة</span>
+      <span data-lang="fr">Disponible à El Kelaa</span>
+      <span data-lang="en">Available in El Kelaa</span>
+      <span data-lang="es">Disponible en El Kelaa</span>
+      <span data-lang="it">Disponibile a El Kelaa</span>
+    </div>
+    <h1><em>Kelaa</em> Ride</h1>
+    <p class="hero-sub" data-lang="ary">حجز موتوسيكل من دارك حتى وين بغيتي — بسرعة، بأمان، بـ 10 درهم فقط.</p>
+    <p class="hero-sub" data-lang="ar">احجز دراجة نارية من منزلك إلى أي مكان — بسرعة وأمان مقابل 10 دراهم فقط.</p>
+    <p class="hero-sub" data-lang="fr">Réservez une moto depuis chez vous jusqu'où vous voulez — rapide, sûr, seulement 10 DH.</p>
+    <p class="hero-sub" data-lang="en">Book a motorcycle ride from your door to anywhere in El Kelaa — fast, safe, just 10 DH.</p>
+    <p class="hero-sub" data-lang="es">Reserva una moto desde tu puerta hasta donde quieras — rápido, seguro, solo 10 DH.</p>
+    <p class="hero-sub" data-lang="it">Prenota una moto da casa tua fino a dove vuoi — veloce, sicuro, solo 10 DH.</p>
+    <div class="hero-price">
+      <span class="amount">10</span>
+      <span class="unit">DH</span>
+      <span class="tagline">— <span data-lang="ary">كيجي ليك</span><span data-lang="ar">يأتي إليك</span><span data-lang="fr">vient chez toi</span><span data-lang="en">comes to you</span><span data-lang="es">viene a ti</span><span data-lang="it">viene da te</span></span>
+    </div>
+    <div class="cta-row">
+      <button class="btn-primary" onclick="goTo('booking')">
+        <span>🏍️</span>
+        <span data-lang="ary">حجز ريدة دابا</span><span data-lang="ar">احجز رحلة الآن</span><span data-lang="fr">Réserver maintenant</span><span data-lang="en">Book a ride now</span><span data-lang="es">Reservar ahora</span><span data-lang="it">Prenota ora</span>
+      </button>
+      <button class="btn-secondary" onclick="goTo('how')">
+        <span data-lang="ary">كيفاش خدام؟</span><span data-lang="ar">كيف يعمل؟</span><span data-lang="fr">Comment ça marche?</span><span data-lang="en">How does it work?</span><span data-lang="es">¿Cómo funciona?</span><span data-lang="it">Come funziona?</span>
+      </button>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>scroll</span><div class="arr"></div></div>
+</section>
+
+<div class="stats">
+  <div class="stat-item">
+    <div class="stat-num">10 DH</div>
+    <div class="stat-lbl" data-lang="ary">ثمن الريدة</div><div class="stat-lbl" data-lang="ar">سعر الرحلة</div><div class="stat-lbl" data-lang="fr">Prix par trajet</div><div class="stat-lbl" data-lang="en">Price per ride</div><div class="stat-lbl" data-lang="es">Precio por viaje</div><div class="stat-lbl" data-lang="it">Prezzo per corsa</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">⚡ 5min</div>
+    <div class="stat-lbl" data-lang="ary">وصول سريع</div><div class="stat-lbl" data-lang="ar">وصول سريع</div><div class="stat-lbl" data-lang="fr">Arrivée rapide</div><div class="stat-lbl" data-lang="en">Fast arrival</div><div class="stat-lbl" data-lang="es">Llegada rápida</div><div class="stat-lbl" data-lang="it">Arrivo rapido</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">📍 100%</div>
+    <div class="stat-lbl" data-lang="ary">ديليفري لعندك</div><div class="stat-lbl" data-lang="ar">توصيل لموقعك</div><div class="stat-lbl" data-lang="fr">Livraison chez toi</div><div class="stat-lbl" data-lang="en">Door-to-door</div><div class="stat-lbl" data-lang="es">Puerta a puerta</div><div class="stat-lbl" data-lang="it">Porta a porta</div>
+  </div>
+</div>
+
+<div id="how" style="background:var(--dark)">
+<div class="section">
+  <span class="section-tag" data-lang="ary">كيفاش خدام</span><span class="section-tag" data-lang="ar">كيف يعمل</span><span class="section-tag" data-lang="fr">Comment ça marche</span><span class="section-tag" data-lang="en">How it works</span><span class="section-tag" data-lang="es">Cómo funciona</span><span class="section-tag" data-lang="it">Come funziona</span>
+  <div class="section-title"><span data-lang="ary">3 خطوات بسيطة</span><span data-lang="ar">٣ خطوات بسيطة</span><span data-lang="fr">3 étapes simples</span><span data-lang="en">3 simple steps</span><span data-lang="es">3 pasos simples</span><span data-lang="it">3 semplici passi</span></div>
+  <p class="section-desc" data-lang="ary">ما خصكش تحمل أي تطبيق — كتحجز مباشرة من الموقع</p>
+  <p class="section-desc" data-lang="ar">لا تطبيق للتنزيل — احجز مباشرة من الموقع</p>
+  <p class="section-desc" data-lang="fr">Pas d'appli à télécharger — réserve directement depuis le site</p>
+  <p class="section-desc" data-lang="en">No app needed — book directly from the website</p>
+  <p class="section-desc" data-lang="es">Sin app — reserva directamente desde el sitio</p>
+  <p class="section-desc" data-lang="it">Nessuna app — prenota direttamente dal sito</p>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-icon">📝</div><div class="step-num">1</div>
+      <h3 data-lang="ary">حط معلوماتك</h3><h3 data-lang="ar">أدخل معلوماتك</h3><h3 data-lang="fr">Saisis tes infos</h3><h3 data-lang="en">Enter your info</h3><h3 data-lang="es">Ingresa tus datos</h3><h3 data-lang="it">Inserisci i dati</h3>
+      <p data-lang="ary">اسمك ورقم تيليفونك وفين غادي</p><p data-lang="ar">اسمك ورقم هاتفك والوجهة</p><p data-lang="fr">Ton nom, numéro et destination</p><p data-lang="en">Your name, phone and destination</p><p data-lang="es">Tu nombre, teléfono y destino</p><p data-lang="it">Nome, numero e destinazione</p>
+    </div>
+    <div class="step-card">
+      <div class="step-icon">📍</div><div class="step-num">2</div>
+      <h3 data-lang="ary">شارك موقعك</h3><h3 data-lang="ar">شارك موقعك</h3><h3 data-lang="fr">Partage ta position</h3><h3 data-lang="en">Share your location</h3><h3 data-lang="es">Comparte tu ubicación</h3><h3 data-lang="it">Condividi posizione</h3>
+      <p data-lang="ary">GPS تلقائي أو كتابة العنوان — كيفما بغيتي</p><p data-lang="ar">GPS تلقائي أو اكتب عنوانك</p><p data-lang="fr">GPS auto ou adresse manuelle</p><p data-lang="en">Auto GPS or type your address</p><p data-lang="es">GPS automático o escribe tu dirección</p><p data-lang="it">GPS auto o inserisci l'indirizzo</p>
+    </div>
+    <div class="step-card">
+      <div class="step-icon">🏍️</div><div class="step-num">3</div>
+      <h3 data-lang="ary">استنا السايق</h3><h3 data-lang="ar">انتظر السائق</h3><h3 data-lang="fr">Attends le chauffeur</h3><h3 data-lang="en">Wait for your driver</h3><h3 data-lang="es">Espera al conductor</h3><h3 data-lang="it">Aspetta il guidatore</h3>
+      <p data-lang="ary">السايق غيوصلك واتساب فورًا وكيجي ليك</p><p data-lang="ar">السائق يرسل واتساب ويأتي إليك فورًا</p><p data-lang="fr">Le chauffeur t'envoie un WhatsApp et arrive</p><p data-lang="en">Driver sends WhatsApp and comes to you</p><p data-lang="es">El conductor manda WhatsApp y viene</p><p data-lang="it">Il guidatore ti manda WhatsApp e arriva</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<section class="booking-section" id="booking">
+  <div class="booking-inner">
+    <div style="text-align:center;margin-bottom:28px">
+      <span class="section-tag" style="display:block;text-align:center" data-lang="ary">احجز الآن</span><span class="section-tag" style="display:block;text-align:center" data-lang="ar">احجز الآن</span><span class="section-tag" style="display:block;text-align:center" data-lang="fr">Réserver</span><span class="section-tag" style="display:block;text-align:center" data-lang="en">Book Now</span><span class="section-tag" style="display:block;text-align:center" data-lang="es">Reservar</span><span class="section-tag" style="display:block;text-align:center" data-lang="it">Prenota</span>
+      <div class="section-title"><span data-lang="ary">احجز ريدتك</span><span data-lang="ar">احجز رحلتك</span><span data-lang="fr">Réserve ton trajet</span><span data-lang="en">Book your ride</span><span data-lang="es">Reserva tu viaje</span><span data-lang="it">Prenota la corsa</span></div>
+    </div>
+    <div class="form-card">
+      <div class="form-row">
+        <label class="form-label"><span data-lang="ary">سميتك</span><span data-lang="ar">اسمك</span><span data-lang="fr">Ton prénom</span><span data-lang="en">Your name</span><span data-lang="es">Tu nombre</span><span data-lang="it">Il tuo nome</span></label>
+        <input class="form-input" id="f-name" type="text" placeholder="مثلا: محمد" autocomplete="given-name">
+      </div>
+      <div class="form-row">
+        <label class="form-label"><span data-lang="ary">رقم التيليفون</span><span data-lang="ar">رقم الهاتف</span><span data-lang="fr">Numéro de téléphone</span><span data-lang="en">Phone number</span><span data-lang="es">Número de teléfono</span><span data-lang="it">Numero di telefono</span></label>
+        <input class="form-input" id="f-phone" type="tel" placeholder="06XXXXXXXX" autocomplete="tel">
+      </div>
+      <div class="form-row">
+        <label class="form-label"><span data-lang="ary">فين غادي؟</span><span data-lang="ar">إلى أين؟</span><span data-lang="fr">Où vas-tu?</span><span data-lang="en">Where are you going?</span><span data-lang="es">¿A dónde vas?</span><span data-lang="it">Dove vai?</span></label>
+        <input class="form-input" id="f-dest" type="text" placeholder="سوق، سبيطار، بنك...">
+      </div>
+      <div class="form-row">
+        <label class="form-label"><span data-lang="ary">فين نتا دابا؟</span><span data-lang="ar">أين أنت الآن؟</span><span data-lang="fr">Où es-tu maintenant?</span><span data-lang="en">Where are you now?</span><span data-lang="es">¿Dónde estás?</span><span data-lang="it">Dove sei adesso?</span></label>
+        <div class="location-tabs">
+          <button class="loc-tab active" id="tab-gps" onclick="switchLoc('gps')">📍 GPS</button>
+          <button class="loc-tab" id="tab-addr" onclick="switchLoc('addr')">✏️ <span data-lang="ary">يدوي</span><span data-lang="ar">يدوي</span><span data-lang="fr">Manuel</span><span data-lang="en">Manual</span><span data-lang="es">Manual</span><span data-lang="it">Manuale</span></button>
+        </div>
+        <div class="gps-panel show" id="gps-panel">
+          <button class="gps-btn" id="gps-btn" onclick="getGPS()">
+            <span>📡</span>
+            <span data-lang="ary">حدد موقعي</span><span data-lang="ar">تحديد موقعي</span><span data-lang="fr">Localiser ma position</span><span data-lang="en">Detect my location</span><span data-lang="es">Detectar mi ubicación</span><span data-lang="it">Rileva la mia posizione</span>
+          </button>
+          <div class="gps-result" id="gps-result"></div>
+        </div>
+        <div class="address-panel" id="addr-panel">
+          <input class="form-input" id="f-addr" type="text" placeholder="حي، زنقة، رقم الدار...">
+        </div>
+      </div>
+      <div class="form-row">
+        <label class="form-label"><span data-lang="ary">ملاحظة (اختياري)</span><span data-lang="ar">ملاحظة (اختياري)</span><span data-lang="fr">Note (optionnel)</span><span data-lang="en">Note (optional)</span><span data-lang="es">Nota (opcional)</span><span data-lang="it">Nota (opzionale)</span></label>
+        <input class="form-input" id="f-note" type="text">
+      </div>
+      <button class="submit-btn" onclick="submitBooking()">
+        <span>🏍️</span>
+        <span data-lang="ary">حجز الريدة — 10 DH</span><span data-lang="ar">احجز الرحلة — 10 DH</span><span data-lang="fr">Réserver — 10 DH</span><span data-lang="en">Book ride — 10 DH</span><span data-lang="es">Reservar — 10 DH</span><span data-lang="it">Prenota — 10 DH</span>
+      </button>
+      <div class="wa-note">📲 <span data-lang="ary">السايق غيوصله واتساب بموقعك على طول</span><span data-lang="ar">السائق يتلقى واتساب بموقعك فورًا</span><span data-lang="fr">Le chauffeur reçoit un WhatsApp avec ta position</span><span data-lang="en">Driver instantly gets a WhatsApp with your location</span><span data-lang="es">El conductor recibe WhatsApp con tu ubicación</span><span data-lang="it">Il guidatore riceve subito un WhatsApp</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <span class="section-tag" style="display:block;text-align:center" data-lang="ary">السايق ديالك</span><span class="section-tag" style="display:block;text-align:center" data-lang="ar">سائقك</span><span class="section-tag" style="display:block;text-align:center" data-lang="fr">Ton chauffeur</span><span class="section-tag" style="display:block;text-align:center" data-lang="en">Your driver</span><span class="section-tag" style="display:block;text-align:center" data-lang="es">Tu conductor</span><span class="section-tag" style="display:block;text-align:center" data-lang="it">Il tuo autista</span>
+    <div class="section-title" style="text-align:center;margin-bottom:6px"><span data-lang="ary">تواصل مباشرة</span><span data-lang="ar">تواصل مباشرة</span><span data-lang="fr">Contact direct</span><span data-lang="en">Direct contact</span><span data-lang="es">Contacto directo</span><span data-lang="it">Contatto diretto</span></div>
+    <p style="text-align:center;color:var(--muted);font-size:13px" data-lang="ary">كتفضل تكلمه مباشرة؟ راه متاح!</p>
+    <p style="text-align:center;color:var(--muted);font-size:13px" data-lang="ar">تفضل التواصل المباشر؟ هو متاح!</p>
+    <p style="text-align:center;color:var(--muted);font-size:13px" data-lang="fr">Tu préfères l'appeler directement? Il est disponible!</p>
+    <p style="text-align:center;color:var(--muted);font-size:13px" data-lang="en">Prefer to contact him directly? He's available!</p>
+    <p style="text-align:center;color:var(--muted);font-size:13px" data-lang="es">¿Prefieres contactarle directamente? ¡Disponible!</p>
+    <p style="text-align:center;color:var(--muted);font-size:13px" data-lang="it">Preferisci contattarlo direttamente? È disponibile!</p>
+    <div class="contact-card">
+      <div class="driver-avatar">🏍️</div>
+      <h3 data-lang="ary">السايق الرسمي</h3><h3 data-lang="ar">السائق الرسمي</h3><h3 data-lang="fr">Chauffeur officiel</h3><h3 data-lang="en">Official driver</h3><h3 data-lang="es">Conductor oficial</h3><h3 data-lang="it">Autista ufficiale</h3>
+      <p class="role" data-lang="ary">قلعة السراغنة — سايق مسؤول وموثوق</p><p class="role" data-lang="ar">قلعة السراغنة — سائق مسؤول وموثوق</p><p class="role" data-lang="fr">El Kelaa des Sraghna — Chauffeur responsable</p><p class="role" data-lang="en">El Kelaa des Sraghna — Responsible & trusted driver</p><p class="role" data-lang="es">El Kelaa des Sraghna — Conductor responsable</p><p class="role" data-lang="it">El Kelaa des Sraghna — Autista responsabile</p>
+      <div class="phone-display">+212 783 653 747</div>
+      <div class="contact-btns">
+        <a class="wa-btn" href="https://wa.me/212783653747" target="_blank">💬 WhatsApp</a>
+        <a class="call-btn" href="tel:+212783653747">📞 <span data-lang="ary">اتصل</span><span data-lang="ar">اتصل</span><span data-lang="fr">Appeler</span><span data-lang="en">Call</span><span data-lang="es">Llamar</span><span data-lang="it">Chiama</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="background:var(--dark2);border-top:1px solid var(--border)">
+<div class="section">
+  <span class="section-tag" data-lang="ary">علاش Kelaa Ride</span><span class="section-tag" data-lang="ar">لماذا Kelaa Ride</span><span class="section-tag" data-lang="fr">Pourquoi Kelaa Ride</span><span class="section-tag" data-lang="en">Why Kelaa Ride</span><span class="section-tag" data-lang="es">Por qué Kelaa Ride</span><span class="section-tag" data-lang="it">Perché Kelaa Ride</span>
+  <div class="section-title" style="margin-bottom:26px"><span data-lang="ary">أحسن من التاكسي</span><span data-lang="ar">أفضل من سيارة الأجرة</span><span data-lang="fr">Mieux que le taxi</span><span data-lang="en">Better than a taxi</span><span data-lang="es">Mejor que un taxi</span><span data-lang="it">Meglio del taxi</span></div>
+  <div class="why-grid">
+    <div class="why-card"><div class="why-icon">🚀</div><div>
+      <h4 data-lang="ary">وصول سريع</h4><h4 data-lang="ar">وصول سريع</h4><h4 data-lang="fr">Arrivée rapide</h4><h4 data-lang="en">Fast arrival</h4><h4 data-lang="es">Llegada rápida</h4><h4 data-lang="it">Arrivo rapido</h4>
+      <p data-lang="ary">ما خصكش تستنا التاكسي — السايق كيجي ليك</p><p data-lang="ar">لا انتظار للتاكسي — السائق يأتي إليك</p><p data-lang="fr">Pas d'attente — le chauffeur vient à toi</p><p data-lang="en">No taxi waiting — the driver comes to you</p><p data-lang="es">Sin esperar taxi — el conductor viene</p><p data-lang="it">Nessuna attesa — il guidatore viene da te</p>
+    </div></div>
+    <div class="why-card"><div class="why-icon">📍</div><div>
+      <h4 data-lang="ary">كيجي لعندك</h4><h4 data-lang="ar">يأتي إليك</h4><h4 data-lang="fr">Il vient chez toi</h4><h4 data-lang="en">Comes to your door</h4><h4 data-lang="es">Viene a tu puerta</h4><h4 data-lang="it">Viene da te</h4>
+      <p data-lang="ary">سواء دارك أو دكانك — كتحجز وكيجي</p><p data-lang="ar">منزلك أو محلك — احجز ويأتي</p><p data-lang="fr">Maison ou boutique — il vient</p><p data-lang="en">Home or shop — book and he comes</p><p data-lang="es">Casa o tienda — reserva y viene</p><p data-lang="it">Casa o negozio — prenota e arriva</p>
+    </div></div>
+    <div class="why-card"><div class="why-icon">🔒</div><div>
+      <h4 data-lang="ary">سايق موثوق</h4><h4 data-lang="ar">سائق موثوق</h4><h4 data-lang="fr">Chauffeur de confiance</h4><h4 data-lang="en">Trusted driver</h4><h4 data-lang="es">Conductor confiable</h4><h4 data-lang="it">Autista fidato</h4>
+      <p data-lang="ary">سايق مسؤول وعارف القلعة مزيان</p><p data-lang="ar">سائق مسؤول يعرف المدينة جيدًا</p><p data-lang="fr">Chauffeur responsable qui connaît la ville</p><p data-lang="en">Responsible, knows El Kelaa perfectly</p><p data-lang="es">Responsable y conoce bien la ciudad</p><p data-lang="it">Responsabile, conosce bene la città</p>
+    </div></div>
+    <div class="why-card"><div class="why-icon">💰</div><div>
+      <h4 data-lang="ary">ثمن واضح</h4><h4 data-lang="ar">سعر واضح</h4><h4 data-lang="fr">Prix fixe clair</h4><h4 data-lang="en">Fixed clear price</h4><h4 data-lang="es">Precio fijo claro</h4><h4 data-lang="it">Prezzo fisso</h4>
+      <p data-lang="ary">10 درهم فقط، ما كاينش مفاجآت</p><p data-lang="ar">10 دراهم فقط، لا مفاجآت</p><p data-lang="fr">Seulement 10 DH, pas de surprises</p><p data-lang="en">Only 10 DH, no surprises</p><p data-lang="es">Solo 10 DH, sin sorpresas</p><p data-lang="it">Solo 10 DH, nessuna sorpresa</p>
+    </div></div>
+  </div>
+</div>
+</div>
+
+<footer>
+  <div class="footer-logo">🏍️ Kelaa Ride</div>
+  <p><span data-lang="ary">قلعة السراغنة — المغرب</span><span data-lang="ar">قلعة السراغنة — المغرب</span><span data-lang="fr">El Kelaa des Sraghna — Maroc</span><span data-lang="en">El Kelaa des Sraghna — Morocco</span><span data-lang="es">El Kelaa des Sraghna — Marruecos</span><span data-lang="it">El Kelaa des Sraghna — Marocco</span></p>
+  <p style="font-size:11px;color:#2a2a2a;margin-top:8px">© 2025 Kelaa Ride</p>
+</footer>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="success-card">
+    <div style="font-size:50px">✅</div>
+    <h2 id="s-title">تم الحجز!</h2>
+    <p id="s-msg">السايق غيوصله واتساب بموقعك دابا. استناه قريب!</p>
+    <a class="wa-open-btn" id="wa-link" href="#" target="_blank">💬 <span id="s-wa">فتح واتساب</span></a>
+    <button class="close-success" onclick="closeModal()">✕ <span id="s-close">رجع</span></button>
+  </div>
+</div>
+
+<div class="toast-wrap"><div class="toast" id="toast"></div></div>
+
+<script>
+const DRIVER="212783653747";
+let lang="ary",gps={lat:null,lng:null,text:null},locMode="gps";
+const T={
+  ary:{rn:"أدخل سميتك",rp:"أدخل رقم تيليفونك",rd:"فين غادي؟",rl:"حدد موقعك أو كتب عنوانك",ok:"تم الحجز!",msg:"السايق غيوصله واتساب بموقعك دابا. استناه!",wa:"فتح واتساب",cl:"رجع",gok:"تم تحديد الموقع ✓",ger:"فشل GPS — كتب عنوانك يدويًا",wm:(n,p,d,l,nt)=>`🏍️ *حجز جديد - Kelaa Ride*\n\n👤 الاسم: ${n}\n📞 التيليفون: ${p}\n🎯 الوجهة: ${d}\n📍 الموقع: ${l}${nt?'\n📝 ملاحظة: '+nt:''}`},
+  ar:{rn:"أدخل اسمك",rp:"أدخل رقم هاتفك",rd:"أين تريد الذهاب؟",rl:"حدد موقعك أو اكتب عنوانك",ok:"تم الحجز!",msg:"السائق سيتلقى واتساب بموقعك فورًا.",wa:"فتح واتساب",cl:"رجوع",gok:"تم التحديد ✓",ger:"تعذر GPS — اكتب عنوانك",wm:(n,p,d,l,nt)=>`🏍️ *حجز جديد - Kelaa Ride*\n\n👤 الاسم: ${n}\n📞 الهاتف: ${p}\n🎯 الوجهة: ${d}\n📍 الموقع: ${l}${nt?'\n📝 ملاحظة: '+nt:''}`},
+  fr:{rn:"Entre ton prénom",rp:"Entre ton numéro",rd:"Où vas-tu?",rl:"Partage ta position ou écris ton adresse",ok:"Réservation confirmée!",msg:"Le chauffeur reçoit un WhatsApp avec ta position!",wa:"Ouvrir WhatsApp",cl:"Fermer",gok:"Position détectée ✓",ger:"GPS échoué — écris ton adresse",wm:(n,p,d,l,nt)=>`🏍️ *Nouvelle réservation - Kelaa Ride*\n\n👤 Nom: ${n}\n📞 Tél: ${p}\n🎯 Destination: ${d}\n📍 Position: ${l}${nt?'\n📝 Note: '+nt:''}`},
+  en:{rn:"Enter your name",rp:"Enter your phone",rd:"Where are you going?",rl:"Share your location or type your address",ok:"Booking confirmed!",msg:"The driver receives your WhatsApp with your location!",wa:"Open WhatsApp",cl:"Close",gok:"Location detected ✓",ger:"GPS failed — type your address",wm:(n,p,d,l,nt)=>`🏍️ *New booking - Kelaa Ride*\n\n👤 Name: ${n}\n📞 Phone: ${p}\n🎯 Destination: ${d}\n📍 Location: ${l}${nt?'\n📝 Note: '+nt:''}`},
+  es:{rn:"Ingresa tu nombre",rp:"Ingresa tu teléfono",rd:"¿A dónde vas?",rl:"Comparte tu ubicación o escribe tu dirección",ok:"¡Reserva confirmada!",msg:"¡El conductor recibe tu WhatsApp con tu ubicación!",wa:"Abrir WhatsApp",cl:"Cerrar",gok:"Ubicación detectada ✓",ger:"GPS fallido — escribe tu dirección",wm:(n,p,d,l,nt)=>`🏍️ *Nueva reserva - Kelaa Ride*\n\n👤 Nombre: ${n}\n📞 Teléfono: ${p}\n🎯 Destino: ${d}\n📍 Ubicación: ${l}${nt?'\n📝 Nota: '+nt:''}`},
+  it:{rn:"Inserisci il tuo nome",rp:"Inserisci il tuo numero",rd:"Dove vai?",rl:"Condividi la posizione o scrivi l'indirizzo",ok:"Prenotazione confermata!",msg:"Il guidatore riceve subito un WhatsApp con la tua posizione!",wa:"Apri WhatsApp",cl:"Chiudi",gok:"Posizione rilevata ✓",ger:"GPS fallito — scrivi l'indirizzo",wm:(n,p,d,l,nt)=>`🏍️ *Nuova prenotazione - Kelaa Ride*\n\n👤 Nome: ${n}\n📞 Tel: ${p}\n🎯 Destinazione: ${d}\n📍 Posizione: ${l}${nt?'\n📝 Nota: '+nt:''}`}
+};
+function setLang(l){
+  lang=l;
+  document.getElementById('mainBody').className=(l==='ar'||l==='ary')?'rtl':'ltr';
+  document.querySelectorAll('[data-lang]').forEach(el=>{
+    const inline=['SPAN','SMALL','EM','A'].includes(el.tagName);
+    el.style.display=el.getAttribute('data-lang')===l?(inline?'inline':'block'):'none';
+  });
+  document.querySelectorAll('.lang-btn').forEach(btn=>{
+    const map={ary:'دارجة',ar:'عربية',fr:'FR',en:'EN',es:'ES',it:'IT'};
+    btn.classList.toggle('active',btn.textContent.trim()===map[l]);
+  });
+}
+function goTo(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+function switchLoc(m){
+  locMode=m;
+  document.getElementById('tab-gps').classList.toggle('active',m==='gps');
+  document.getElementById('tab-addr').classList.toggle('active',m==='addr');
+  document.getElementById('gps-panel').classList.toggle('show',m==='gps');
+  document.getElementById('addr-panel').classList.toggle('show',m==='addr');
+}
+function getGPS(){
+  const btn=document.getElementById('gps-btn'),res=document.getElementById('gps-result');
+  btn.innerHTML='<span>⏳</span> ...';btn.disabled=true;
+  if(!navigator.geolocation){res.style.display='block';res.textContent=T[lang].ger;btn.disabled=false;return;}
+  navigator.geolocation.getCurrentPosition(
+    pos=>{
+      gps.lat=pos.coords.latitude;gps.lng=pos.coords.longitude;
+      gps.text=`https://maps.google.com/?q=${pos.coords.latitude},${pos.coords.longitude}`;
+      res.style.display='block';res.style.color='#25D366';res.textContent=T[lang].gok+'\n'+gps.text;
+      btn.innerHTML='<span>✅</span> '+T[lang].gok;btn.disabled=false;
+    },
+    ()=>{res.style.display='block';res.textContent=T[lang].ger;btn.innerHTML='📡 Retry';btn.disabled=false;gps={lat:null,lng:null,text:null};}
+  );
+}
+function showToast(msg,type){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.className='toast show '+(type||'ok');
+  setTimeout(()=>t.className='toast',3000);
+}
+function submitBooking(){
+  const name=document.getElementById('f-name').value.trim();
+  const phone=document.getElementById('f-phone').value.trim();
+  const dest=document.getElementById('f-dest').value.trim();
+  const addr=document.getElementById('f-addr').value.trim();
+  const note=document.getElementById('f-note').value.trim();
+  const tr=T[lang];
+  if(!name){showToast(tr.rn,'err');return;}
+  if(!phone){showToast(tr.rp,'err');return;}
+  if(!dest){showToast(tr.rd,'err');return;}
+  let loc='';
+  if(locMode==='gps'){if(gps.text)loc=gps.text;else{showToast(tr.rl,'err');return;}}
+  else{if(!addr){showToast(tr.rl,'err');return;}loc=addr+' — قلعة السراغنة';}
+  const msg=tr.wm(name,phone,dest,loc,note);
+  const url=`https://wa.me/${DRIVER}?text=${encodeURIComponent(msg)}`;
+  document.getElementById('s-title').textContent=tr.ok;
+  document.getElementById('s-msg').textContent=tr.msg;
+  document.getElementById('s-wa').textContent=tr.wa;
+  document.getElementById('s-close').textContent=tr.cl;
+  document.getElementById('wa-link').href=url;
+  document.getElementById('modalBackdrop').classList.add('show');
+}
+function closeModal(){document.getElementById('modalBackdrop').classList.remove('show')}
+window.addEventListener('scroll',()=>{
+  const bg=document.getElementById('parallaxBg');
+  if(bg)bg.style.transform=`translateY(${window.scrollY*0.4}px)`;
+},{passive:true});
+setLang('ary');
+</script>
+</body>
+</html>
